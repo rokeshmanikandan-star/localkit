@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LocalKit: Exam Photo &amp; PDF Tools</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="app-title">LocalKit</span>
+      <span class="offline-badge" title="Works 100% offline">Offline</span>
+    </div>
+    <div class="topbar-right">
+      <button id="darkToggleBtn" class="icon-btn" aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+      <button id="infoBtn" class="icon-btn" aria-label="Disclaimer" title="About &amp; Disclaimer">ⓘ</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="mainContent" class="main-content">
+    <!-- Exam Preset Bar -->
+    <section id="presetBar" class="preset-bar">
+      <div class="preset-row">
+        <label for="presetSelect" class="preset-label">Exam Preset:</label>
+        <select id="presetSelect" class="preset-select"></select>
+        <button id="editPresetBtn" class="btn-small" type="button">Edit</button>
+      </div>
+      <div id="presetMeta" class="preset-meta"></div>
+    </section>
+
+    <!-- Search & Favorites Filter -->
+    <section id="searchSection" class="search-section">
+      <input id="searchInput" type="search" class="search-input" placeholder="Search tools (e.g. KB, PDF, age, GST)..." />
+      <button id="favFilterBtn" class="fav-filter-btn" type="button" title="Show favorites only">★</button>
+    </section>
+
+    <!-- Tool Grid View -->
+    <section id="toolGridView" class="tool-grid"></section>
+
+    <!-- Active Tool View -->
+    <section id="toolWorkspace" class="tool-workspace hidden">
+      <div class="tool-header">
+        <button id="backToGridBtn" class="btn-back" type="button">← Back</button>
+        <h2 id="activeToolTitle" class="tool-title"></h2>
+      </div>
+      <div id="toolBody"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Main tabs">
+    <button class="nav-btn active" data-tab="photo" type="button">
+      <span class="nav-icon">📷</span>
+      <span class="nav-label">Photo</span>
+    </button>
+    <button class="nav-btn" data-tab="pdf" type="button">
+      <span class="nav-icon">📄</span>
+      <span class="nav-label">PDF</span>
+    </button>
+    <button class="nav-btn" data-tab="exam" type="button">
+      <span class="nav-icon">🎓</span>
+      <span class="nav-label">Exam</span>
+    </button>
+    <button class="nav-btn" data-tab="money" type="button">
+      <span class="nav-icon">₹</span>
+      <span class="nav-label">Money &amp; Daily</span>
+    </button>
+  </nav>
+
+  <!-- Disclaimer Modal -->
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>About LocalKit</h3>
+      <p>LocalKit is an independent tool. It is not affiliated with or endorsed by any government body, exam board or portal. Exam size rules change, so always check the official notification.</p>
+      <p class="privacy-note">100% offline. Your photos and documents never leave your phone.</p>
+      <button id="closeInfoBtn" class="btn-primary full-width" type="button">OK, Got It</button>
+    </div>
+  </div>
+
+  <!-- Custom Preset Editor Modal -->
+  <div id="presetModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-height:90vh;overflow-y:auto;">
+      <h3>Edit / Custom Preset</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cpName">Preset Name</label>
+          <input id="cpName" type="text" placeholder="My Custom Exam" />
+        </div>
+        <div class="form-group">
+          <label for="cpSection">Section</label>
+          <select id="cpSection">
+            <option value="photo">Photo</option>
+            <option value="signature">Signature</option>
+            <option value="thumb">Thumb / Declaration</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cpMinKb">Min KB</label>
+          <input id="cpMinKb" type="number" min="1" max="5000" />
+        </div>
+        <div class="form-group">
+          <label for="cpMaxKb">Max KB</label>
+          <input id="cpMaxKb" type="number" min="5" max="5000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cpMinW">Min Width (px, 0=any)</label>
+          <input id="cpMinW" type="number" min="0" max="5000" />
+        </div>
+        <div class="form-group">
+          <label for="cpMaxW">Max Width (px, 0=any)</label>
+          <input id="cpMaxW" type="number" min="0" max="5000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cpMinH">Min Height (px, 0=any)</label>
+          <input id="cpMinH" type="number" min="0" max="5000" />
+        </div>
+        <div class="form-group">
+          <label for="cpMaxH">Max Height (px, 0=any)</label>
+          <input id="cpMaxH" type="number" min="0" max="5000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cpDpi">DPI (0 = any)</label>
+          <input id="cpDpi" type="number" min="0" max="600" />
+        </div>
+        <div class="form-group">
+          <label for="cpFormat">Format</label>
+          <select id="cpFormat">
+            <option value="JPEG">JPEG</option>
+            <option value="PNG">PNG</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelPresetBtn" class="btn-secondary" type="button">Cancel</button>
+        <button id="savePresetBtn" class="btn-primary" type="button">Save as Custom</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/storage.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/save-file.js"></script>
+  <script src="js/result-checker.js"></script>
+  <script src="js/tools/target-kb-compressor.js"></script>
+  <script src="js/tools/dim-dpi-resizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,69 @@
+{
+  "lastChecked": "2026-12-12",
+  "presets": [
+    {
+      "id": "ssc",
+      "name": "SSC (CGL / CHSL / MTS)",
+      "lastChecked": "To be verified",
+      "note": "Typical SSC upload range — verify with the official notification.",
+      "photo": { "minKb": 20, "maxKb": 50, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "signature": { "minKb": 10, "maxKb": 20, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "thumb": { "minKb": 10, "maxKb": 50, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" }
+    },
+    {
+      "id": "upsc",
+      "name": "UPSC (CSE / CDS / NDA)",
+      "lastChecked": "To be verified",
+      "note": "Typical UPSC OTR range — verify with the official notification.",
+      "photo": { "minKb": 20, "maxKb": 300, "minWidth": 350, "maxWidth": 1000, "minHeight": 350, "maxHeight": 1000, "dpi": 0, "format": "JPEG" },
+      "signature": { "minKb": 20, "maxKb": 300, "minWidth": 350, "maxWidth": 1000, "minHeight": 350, "maxHeight": 1000, "dpi": 0, "format": "JPEG" },
+      "thumb": { "minKb": 20, "maxKb": 300, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" }
+    },
+    {
+      "id": "ibps",
+      "name": "IBPS (PO / Clerk / RRB)",
+      "lastChecked": "To be verified",
+      "note": "Typical IBPS range — verify with the official notification.",
+      "photo": { "minKb": 20, "maxKb": 50, "minWidth": 200, "maxWidth": 200, "minHeight": 230, "maxHeight": 230, "dpi": 200, "format": "JPEG" },
+      "signature": { "minKb": 10, "maxKb": 20, "minWidth": 140, "maxWidth": 140, "minHeight": 60, "maxHeight": 60, "dpi": 200, "format": "JPEG" },
+      "thumb": { "minKb": 20, "maxKb": 50, "minWidth": 240, "maxWidth": 240, "minHeight": 240, "maxHeight": 240, "dpi": 200, "format": "JPEG" }
+    },
+    {
+      "id": "nta",
+      "name": "NTA (NEET / JEE / CUET)",
+      "lastChecked": "To be verified",
+      "note": "Typical NTA range — verify with the official notification.",
+      "photo": { "minKb": 10, "maxKb": 200, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "signature": { "minKb": 4, "maxKb": 30, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "thumb": { "minKb": 10, "maxKb": 200, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" }
+    },
+    {
+      "id": "pan",
+      "name": "PAN Card (NSDL / UTIITSL)",
+      "lastChecked": "To be verified",
+      "note": "Typical PAN portal range — verify with the official portal.",
+      "photo": { "minKb": 10, "maxKb": 50, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 200, "format": "JPEG" },
+      "signature": { "minKb": 5, "maxKb": 50, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 200, "format": "JPEG" },
+      "thumb": { "minKb": 5, "maxKb": 50, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 200, "format": "JPEG" }
+    },
+    {
+      "id": "passport",
+      "name": "Passport Seva",
+      "lastChecked": "To be verified",
+      "note": "Rules vary by document/service — verify with the official notification.",
+      "photo": { "minKb": 10, "maxKb": 200, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "signature": { "minKb": 10, "maxKb": 100, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "thumb": { "minKb": 10, "maxKb": 100, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" }
+    },
+    {
+      "id": "state_psc",
+      "name": "State PSC (General)",
+      "lastChecked": "To be verified",
+      "note": "State PSC rules vary widely — verify with the official notification.",
+      "photo": { "minKb": 20, "maxKb": 50, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "signature": { "minKb": 10, "maxKb": 30, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" },
+      "thumb": { "minKb": 10, "maxKb": 50, "minWidth": 0, "maxWidth": 0, "minHeight": 0, "maxHeight": 0, "dpi": 0, "format": "JPEG" }
+    }
+  ]
+}
+
