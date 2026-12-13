@@ -2,17 +2,17 @@
   const PLANNED_TOOLS = [
     // Photo Tab (1-12)
     window.LKTools.targetKbCompressor,
-    { id: 'kb-increaser', tab: 'photo', icon: '📈', name: 'KB Size Increaser', desc: 'Pad photo to minimum KB.', stage: 2 },
+    window.LKTools.kbIncreaser,
     window.LKTools.dimDpiResizer,
-    { id: 'name-date-strip', tab: 'photo', icon: '🏷️', name: 'Name & Date Strip', desc: 'Add name & photo date below.', stage: 2 },
-    { id: 'signature-cleaner', tab: 'photo', icon: '✍️', name: 'Signature Cleaner', desc: 'Whiten background & resize.', stage: 2 },
-    { id: 'photo-sig-merger', tab: 'photo', icon: '🧩', name: 'Photo + Sign Merger', desc: 'Join photo and signature.', stage: 2 },
-    { id: 'thumb-declaration', tab: 'photo', icon: '👍', name: 'Thumb & Declaration', desc: 'Resize thumb & handwriting.', stage: 2 },
-    { id: 'format-converter', tab: 'photo', icon: '🔄', name: 'Format Converter', desc: 'PNG/WebP/HEIC to JPG.', stage: 2 },
-    { id: 'passport-sheet', tab: 'photo', icon: '🪪', name: 'Passport Print Sheet', desc: '6–12 photos on A4 / 4x6.', stage: 2 },
-    { id: 'aadhaar-mask', tab: 'photo', icon: '🕶️', name: 'Aadhaar Mask', desc: 'Black out first 8 digits.', stage: 2 },
-    { id: 'kyc-watermark', tab: 'photo', icon: '💧', name: 'KYC Watermark', desc: 'Diagonal text + date on ID.', stage: 2 },
-    { id: 'self-attested', tab: 'photo', icon: '✅', name: 'Self-Attested Stamp', desc: 'Add sign + date on docs.', stage: 2 },
+    window.LKTools.nameDateStrip,
+    window.LKTools.signatureCleaner,
+    window.LKTools.photoSigMerger,
+    window.LKTools.thumbDeclaration,
+    window.LKTools.formatConverter,
+    window.LKTools.passportSheet,
+    window.LKTools.aadhaarMask,
+    window.LKTools.kycWatermark,
+    window.LKTools.selfAttested,
 
     // PDF Tab (13-17)
     { id: 'img-to-pdf-kb', tab: 'pdf', icon: '📑', name: 'Image to PDF (KB)', desc: 'Multiple images under KB limit.', stage: 3 },
@@ -50,6 +50,7 @@
     const favs = LKStorage.getFavorites();
 
     const filtered = PLANNED_TOOLS.filter((t) => {
+      if (!t) return false;
       if (!query && !favOnly && t.tab !== currentTab) return false;
       if (favOnly && !favs.includes(t.id)) return false;
       if (query && !(t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query))) return false;
