@@ -69,19 +69,30 @@ window.LKPresets = (function () {
     return `${wText} × ${hText} px`;
   }
 
-  async function init() {
-    try {
-      const res = await fetch('data/presets.json');
-      if (!res.ok) throw new Error('Load failed');
-      const data = await res.json();
-      presets = data.presets || [];
-    } catch (e) {
-      presets = FALLBACK_DATA.presets;
-    }
+  const REMOTE_URL = 'https://rokeshmanikandan-star.github.io/localkit/data/presets.json';
 
+  function isValidPresetData(data) {
+    return !!(
+      data &&
+      Array.isArray(data.presets) &&
+      data.presets.length > 0 &&
+      data.presets.every(
+        (p) =>
+          p &&
+          typeof p.id === 'string' &&
+          typeof p.name === 'string' &&
+          p.photo &&
+          typeof p.photo.minKb === 'number' &&
+          typeof p.photo.maxKb === 'number'
+      )
+    );
+  }
+
+  function withCustom(list) {
+    const base = list.filter((p) => p.id !== 'custom');
     const custom = LKStorage.getCustomPreset();
     if (custom) {
-      presets.push({
+      base.push({
         id: 'custom',
         name: custom.name || 'Custom Preset',
         lastChecked: custom.lastChecked || 'User defined',
@@ -91,7 +102,7 @@ window.LKPresets = (function () {
         thumb: normalizeRule(custom.thumb)
       });
     } else {
-      presets.push({
+      base.push({
         id: 'custom',
         name: 'Custom Preset',
         lastChecked: 'User defined',
@@ -101,6 +112,68 @@ window.LKPresets = (function () {
         thumb: normalizeRule({ minKb: 10, maxKb: 50 })
       });
     }
+    return base;
+  }
+
+  // Background update: fetch the latest exam rules from the website.
+  // Never blocks the app; if offline or invalid, the saved/built-in rules stay.
+  async function refreshFromWeb() {
+    try {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+      const res = await fetch(REMOTE_URL + '?t=' + Date.now(), {
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!isValidPresetData(data)) return;
+
+      const newJson = JSON.stringify(data.presets);
+      const cached = LKStorage.get('presets_cache', null);
+      if (cached && JSON.stringify(cached.presets) === newJson) return;
+      const current = presets.filter((p) => p.id !== 'custom');
+      if (!cached && JSON.stringify(current) === newJson) return;
+
+      LKStorage.set('presets_cache', { presets: data.presets, savedAt: Date.now() });
+      presets = withCustom(data.presets);
+      if (!presets.find((p) => p.id === activeId)) {
+        activeId = presets[0].id;
+        LKStorage.setSelectedPresetId(activeId);
+      }
+      renderSelect();
+      if (window.LKSaveFile && LKSaveFile.showToast) {
+        LKSaveFile.showToast('Exam rules updated');
+      }
+    } catch (e) {
+      // Offline or blocked: keep current rules
+    }
+  }
+
+  async function init() {
+    let base = null;
+
+    // 1. Last rules downloaded from the web (works offline)
+    const cached = LKStorage.get('presets_cache', null);
+    if (cached && isValidPresetData(cached)) base = cached.presets;
+
+    // 2. Rules bundled inside the app
+    if (!base) {
+      try {
+        const res = await fetch('data/presets.json');
+        if (!res.ok) throw new Error('Load failed');
+        const data = await res.json();
+        if (isValidPresetData(data)) base = data.presets;
+      } catch (e) {
+        // fall through
+      }
+    }
+
+    // 3. Tiny built-in fallback
+    if (!base) base = FALLBACK_DATA.presets;
+
+    presets = withCustom(base);
 
     if (!presets.find((p) => p.id === activeId)) {
       activeId = presets[0].id;
@@ -108,6 +181,7 @@ window.LKPresets = (function () {
 
     renderSelect();
     wireModal();
+    refreshFromWeb();
   }
 
   function getActive() {
