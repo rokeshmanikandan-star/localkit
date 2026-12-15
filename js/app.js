@@ -15,11 +15,11 @@
     window.LKTools.selfAttested,
 
     // PDF Tab (13-17)
-    { id: 'img-to-pdf-kb', tab: 'pdf', icon: '📑', name: 'Image to PDF (KB)', desc: 'Multiple images under KB limit.', stage: 3 },
-    { id: 'merge-split-pdf', tab: 'pdf', icon: '✂️', name: 'Merge & Split PDF', desc: 'Combine or extract pages.', stage: 3 },
-    { id: 'pdf-reorder', tab: 'pdf', icon: '🔀', name: 'Reorder / Rotate / Delete', desc: 'Fix scanned PDF pages.', stage: 3 },
-    { id: 'pdf-to-jpg', tab: 'pdf', icon: '🖼️', name: 'PDF to JPG', desc: 'Export PDF pages as JPG.', stage: 3 },
-    { id: 'id-a4-maker', tab: 'pdf', icon: '🆔', name: 'ID Front + Back A4', desc: 'Both sides on one A4 page.', stage: 3 },
+    window.LKTools.imgToPdfKb,
+    window.LKTools.mergeSplitPdf,
+    window.LKTools.pdfReorder,
+    window.LKTools.pdfToJpg,
+    window.LKTools.idA4Maker,
 
     // Exam Tab (18-21)
     { id: 'age-calc', tab: 'exam', icon: '🎂', name: 'Cutoff Age Calculator', desc: 'Years, months, days + relaxation.', stage: 4 },
@@ -157,4 +157,3 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
-
