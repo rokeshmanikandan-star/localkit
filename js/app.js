@@ -21,13 +21,14 @@
     window.LKTools.pdfToJpg,
     window.LKTools.idA4Maker,
 
-    // Exam Tab (18-21)
-    { id: 'age-calc', tab: 'exam', icon: '🎂', name: 'Cutoff Age Calculator', desc: 'Years, months, days + relaxation.', stage: 4 },
-    { id: 'cgpa-calc', tab: 'exam', icon: '📊', name: 'CGPA / SGPA to %', desc: 'Custom multiplier converter.', stage: 4 },
-    { id: 'marks-calc', tab: 'exam', icon: '📝', name: 'Marks & Aggregate %', desc: 'Total & subject percentage.', stage: 4 },
-    { id: 'neg-marking', tab: 'exam', icon: '🎯', name: 'Negative Marking Calc', desc: 'Net score (1/3, 1/4, custom).', stage: 4 },
+    // Exam Tab (18-22)
+    window.LKTools.ageCalc,
+    window.LKTools.cgpaCalc,
+    window.LKTools.marksCalc,
+    window.LKTools.negMarking,
+    window.LKTools.attendancePlanner,
 
-    // Money & Daily Tab (22-26)
+    // Money & Daily Tab (23-27)
     { id: 'emi-calc', tab: 'money', icon: '🏦', name: 'EMI Calculator', desc: 'Monthly EMI + schedule.', stage: 5 },
     { id: 'gst-calc', tab: 'money', icon: '🧾', name: 'GST Calculator', desc: 'Add/remove + CGST/SGST.', stage: 5 },
     { id: 'sip-lumpsum', tab: 'money', icon: '📈', name: 'SIP & Lumpsum', desc: 'Future value estimator.', stage: 5 },
@@ -157,3 +158,4 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+
