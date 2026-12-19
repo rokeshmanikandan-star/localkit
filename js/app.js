@@ -29,11 +29,11 @@
     window.LKTools.attendancePlanner,
 
     // Money & Daily Tab (23-27)
-    { id: 'emi-calc', tab: 'money', icon: '🏦', name: 'EMI Calculator', desc: 'Monthly EMI + schedule.', stage: 5 },
-    { id: 'gst-calc', tab: 'money', icon: '🧾', name: 'GST Calculator', desc: 'Add/remove + CGST/SGST.', stage: 5 },
-    { id: 'sip-lumpsum', tab: 'money', icon: '📈', name: 'SIP & Lumpsum', desc: 'Future value estimator.', stage: 5 },
-    { id: 'num-to-words', tab: 'money', icon: '🔢', name: 'Number to Words', desc: 'Lakh/Crore + cheque "Only".', stage: 5 },
-    { id: 'land-area', tab: 'money', icon: '🌾', name: 'Land Area Converter', desc: 'Bigha, Katha, Guntha, Cent.', stage: 5 }
+    window.LKTools.emiCalc,
+    window.LKTools.gstCalc,
+    window.LKTools.sipLumpsum,
+    window.LKTools.numToWords,
+    window.LKTools.landArea
   ];
 
   let currentTab = 'photo';
@@ -158,4 +158,3 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
-
