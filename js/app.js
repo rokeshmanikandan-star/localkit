@@ -1,40 +1,8 @@
 (function () {
-  const PLANNED_TOOLS = [
-    // Photo Tab (1-12)
-    window.LKTools.targetKbCompressor,
-    window.LKTools.kbIncreaser,
-    window.LKTools.dimDpiResizer,
-    window.LKTools.nameDateStrip,
-    window.LKTools.signatureCleaner,
-    window.LKTools.photoSigMerger,
-    window.LKTools.thumbDeclaration,
-    window.LKTools.formatConverter,
-    window.LKTools.passportSheet,
-    window.LKTools.aadhaarMask,
-    window.LKTools.kycWatermark,
-    window.LKTools.selfAttested,
-
-    // PDF Tab (13-17)
-    window.LKTools.imgToPdfKb,
-    window.LKTools.mergeSplitPdf,
-    window.LKTools.pdfReorder,
-    window.LKTools.pdfToJpg,
-    window.LKTools.idA4Maker,
-
-    // Exam Tab (18-22)
-    window.LKTools.ageCalc,
-    window.LKTools.cgpaCalc,
-    window.LKTools.marksCalc,
-    window.LKTools.negMarking,
-    window.LKTools.attendancePlanner,
-
-    // Money & Daily Tab (23-27)
-    window.LKTools.emiCalc,
-    window.LKTools.gstCalc,
-    window.LKTools.sipLumpsum,
-    window.LKTools.numToWords,
-    window.LKTools.landArea
-  ];
+  // Every tool file registers itself in window.LKTools; cards appear in the order the scripts load in index.html.
+  const PLANNED_TOOLS = Object.keys(window.LKTools || {})
+    .map((k) => window.LKTools[k])
+    .filter((t) => t && t.id && t.tab && typeof t.render === 'function');
 
   let currentTab = 'photo';
   let favOnly = false;
